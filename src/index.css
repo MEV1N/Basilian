@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 60% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 145 63% 32%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 24 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --countdown-glow: 0 0% 75%;
+    --video-overlay: 0 0% 0%;
+  }
+
+  .dark {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  html, body, #root {
+    @apply h-full overflow-hidden;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .countdown-number {
+    @apply font-display font-bold text-6xl md:text-8xl lg:text-9xl;
+    text-shadow: 
+      0 0 20px hsl(var(--countdown-glow) / 0.8),
+      0 0 40px hsl(var(--countdown-glow) / 0.6),
+      0 0 60px hsl(var(--countdown-glow) / 0.4);
+  }
+
+  .countdown-label {
+    @apply font-display text-sm md:text-base uppercase tracking-[0.3em];
+  }
+
+  .video-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--video-overlay) / 0.7) 0%,
+      hsl(var(--video-overlay) / 0.5) 50%,
+      hsl(var(--video-overlay) / 0.8) 100%
+    );
+  }
+
+  .rocket-title {
+    @apply font-display font-black tracking-[0.2em];
+    text-shadow: 
+      0 0 30px hsl(var(--countdown-glow) / 0.6),
+      0 0 60px hsl(var(--countdown-glow) / 0.3);
+  }
+
+  .logo-container {
+    @apply h-16 w-16 md:h-20 md:w-20 rounded-full overflow-hidden bg-foreground/10 backdrop-blur-sm border border-foreground/20;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes countdownPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.countdown-pulse {
+  animation: countdownPulse 1s ease-in-out infinite;
+}
